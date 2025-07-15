@@ -1,0 +1,26 @@
+{
+    "id": "84CF6967",
+    "path": "~/workspace/AUA/Cse270DataCollection/scripts/epl_scrapper.R",
+    "project_path": "scripts/epl_scrapper.R",
+    "type": "r_source",
+    "hash": "4275986663",
+    "contents": "",
+    "dirty": false,
+    "created": 1752590193166.0,
+    "source_on_save": false,
+    "relative_order": 1,
+    "properties": {
+        "source_window_id": "",
+        "Source": "Source",
+        "cursorPosition": "54,0",
+        "scrollLine": "46"
+    },
+    "folds": "",
+    "lastKnownWriteTime": 1752594061,
+    "encoding": "UTF-8",
+    "collab_server": "",
+    "source_window": "",
+    "last_content_update": 1752594061161,
+    "read_only": false,
+    "read_only_alternatives": []
+}
