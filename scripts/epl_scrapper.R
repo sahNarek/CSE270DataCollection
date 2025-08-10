@@ -16,6 +16,7 @@ current_season_link <- glue("http://www.worldfootball.net/schedule/eng-premier-l
 #TODO: Add coloring for the logs
 #TODO: Configure logging in one place
 #TODO: Add environmental variables
+#TODO: Add pre requesites download script or automation for the package
 base_url <- "http://www.worldfootball.net/schedule/eng-premier-league-"
 
 collect_games_data <- function(base_url, seasons, rounds = 38){
@@ -51,4 +52,4 @@ collect_games_data <- function(base_url, seasons, rounds = 38){
 games_data <- collect_games_data(base_url, seasons = current_season)
 epl <- rbind(epl, games_data)
 # TODO: use dynamic paths
-save(epl, file = "datasets/epl.rda")
+save(epl, file = "datasets/epl/epl.rda")
