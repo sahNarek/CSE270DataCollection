@@ -1,0 +1,38 @@
+Package: Cse270DataCollection
+Title: Data Collection Pipelines for CSE270 Sports Analytics
+Version: 0.1.0
+Authors@R: person("Narek", "Sahakyan", role = c("aut", "cre"),
+    email = "narek@example.com")
+Description: Reusable R6 scrapers, dataset storage, and validation utilities
+    for updating SportsAnalytics270 course datasets.
+License: MIT + file LICENSE
+Encoding: UTF-8
+LazyData: true
+Depends:
+    R (>= 4.1.0)
+Imports:
+    R6,
+    logger,
+    glue,
+    cli,
+    config,
+    here,
+    jsonlite,
+    stringr,
+    rvest,
+    httr2,
+    utils
+Suggests:
+    testthat (>= 3.0.0),
+    SportsAnalytics270,
+    devtools,
+    rprojroot,
+    nflreadr,
+    hoopR,
+    Lahman,
+    dplyr,
+    readxl
+Remotes:
+    Habet/CSE270
+RoxygenNote: 7.3.2
+Config/testthat/edition: 3

@@ -2,3 +2,9 @@
 .Rhistory
 .RData
 .Ruserdata
+.DS_Store
+logs/
+data-raw/
+*.Rcheck/
+inst/doc
+.Rbuildignore

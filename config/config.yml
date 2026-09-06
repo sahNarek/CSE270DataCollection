@@ -1,0 +1,115 @@
+default:
+  data_dir: datasets
+  data_raw_dir: data-raw
+  logs_dir: logs
+  log_level: INFO
+  log_file: logs/debug.log
+  package_data: SportsAnalytics270
+  folder_map:
+    nfl_st: nfl
+    nba_games: nba
+    mlb_standings: mlb
+
+  epl:
+    object_name: epl
+    season_col: Season
+    rounds: 38
+    schema: [Home, Away, HG, AG, Round, Season]
+    source: openfootball
+    openfootball_base_url: "https://raw.githubusercontent.com/openfootball/football.json/master"
+    worldfootball_base_url: "https://www.worldfootball.net/schedule/eng-premier-league-"
+
+  nfl:
+    object_name: nfl
+    season_col: schedule_season
+    odds_xlsx: datasets/nfl/nfl.xlsx
+    odds_xlsx_url: "https://www.aussportsbetting.com/historical_data/nfl.xlsx"
+    auto_download_odds: true
+    force_odds_download: false
+    schema:
+      - schedule_season
+      - schedule_week
+      - schedule_date
+      - team_away
+      - score_away
+      - team_home
+      - score_home
+      - stadium
+      - stadium_type
+      - stadium_location
+      - result
+      - spread
+      - home_odds_open
+      - away_odds_open
+      - home_odds_close
+      - away_odds_close
+
+  nfl_st:
+    object_name: nfl_st
+    season_col: Season
+    schema: [Tm, W, L, T, Wpct, PF, PA, PD, MoV, SoS, SRS, OSRS, DSRS, Season, Conf, Div]
+
+  nba_games:
+    object_name: nba_games
+    season_col: SEASON_ID
+    schema:
+      - SEASON_ID
+      - GAME_DATE
+      - home.TEAM_ABBREVIATION
+      - home.TEAM_NAME
+      - home.PTS
+      - away.TEAM_ABBREVIATION
+      - away.TEAM_NAME
+      - away.PTS
+      - home.WL
+
+  mlb_standings:
+    object_name: mlb_standings
+    season_col: Season
+    schema: [Season, Lig, Div, Team, W, L, G, R, RA, Rank]
+
+  f_data_sm:
+    object_name: f_data_sm
+    season_col: SEASON
+    schema: [SEASON, COUNTRY, LEAGUE, DATE, HOMETEAM, AWAYTEAM, FTSC, FTR, FTHG, FTAG, FTTG, H, D, A]
+    openfootball_base_url: "https://raw.githubusercontent.com/openfootball/football.json/master"
+    data_raw_dir: data-raw/f_data_sm
+
+  quality:
+    epl:
+      season_col: Season
+      allowed_na_new: []
+    nfl:
+      season_col: schedule_season
+      # Open odds may be missing until AusSportsBetting xlsx is refreshed
+      allowed_na_new: [home_odds_open, away_odds_open]
+      max_na_rate_new:
+        home_odds_open: 1.0
+        away_odds_open: 1.0
+        home_odds_close: 0.05
+        away_odds_close: 0.05
+        stadium: 0.2
+        stadium_type: 0.2
+        stadium_location: 0.2
+    nfl_st:
+      season_col: Season
+      allowed_na_new: []
+    nba_games:
+      season_col: SEASON_ID
+      allowed_na_new: []
+    mlb_standings:
+      season_col: Season
+      allowed_na_new: []
+    f_data_sm:
+      season_col: SEASON
+      allowed_na_new: []
+      max_na_rate_new:
+        H: 0.05
+        D: 0.05
+        A: 0.05
+
+development:
+  log_level: DEBUG
+
+production:
+  log_level: INFO
