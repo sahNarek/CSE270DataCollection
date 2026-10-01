@@ -8,7 +8,10 @@ source(file.path(
 runner_bootstrap()
 log_step("QUALITY", "start")
 
-datasets <- c("epl", "nfl", "nfl_st", "nba_games", "mlb_standings", "f_data_sm")
+datasets <- c(
+  "epl", "nfl", "nfl_st", "nba_games", "nba_east", "nba_west",
+  "mlb_standings", "f_data_sm"
+)
 store <- DatasetStore$new()
 failed <- FALSE
 

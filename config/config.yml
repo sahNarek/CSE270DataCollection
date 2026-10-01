@@ -8,6 +8,8 @@ default:
   folder_map:
     nfl_st: nfl
     nba_games: nba
+    nba_east: nba
+    nba_west: nba
     mlb_standings: mlb
 
   epl:
@@ -68,6 +70,18 @@ default:
     season_col: Season
     schema: [Season, Lig, Div, Team, W, L, G, R, RA, Rank]
 
+  nba_east:
+    object_name: nba_east
+    season_col: Season
+    conference: E
+    schema: [Rank, Team, W, L, Pct, GB, Season, PS, PA]
+
+  nba_west:
+    object_name: nba_west
+    season_col: Season
+    conference: W
+    schema: [Rank, Team, W, L, Pct, GB, Season, PS, PA]
+
   f_data_sm:
     object_name: f_data_sm
     season_col: SEASON
@@ -96,6 +110,12 @@ default:
       allowed_na_new: []
     nba_games:
       season_col: SEASON_ID
+      allowed_na_new: []
+    nba_east:
+      season_col: Season
+      allowed_na_new: []
+    nba_west:
+      season_col: Season
       allowed_na_new: []
     mlb_standings:
       season_col: Season

@@ -38,7 +38,10 @@ test_that("assess_data_quality detects historical NA inflation", {
 test_that("staged datasets pass quality gates vs SportsAnalytics270", {
   skip_if_not_installed("SportsAnalytics270")
 
-  names_to_check <- c("epl", "nfl", "nfl_st", "nba_games", "mlb_standings", "f_data_sm")
+  names_to_check <- c(
+    "epl", "nfl", "nfl_st", "nba_games", "nba_east", "nba_west",
+    "mlb_standings", "f_data_sm"
+  )
   store <- DatasetStore$new()
 
   for (nm in names_to_check) {

@@ -12,6 +12,7 @@ scrapers <- c(
   "run_nfl.R",
   "run_nfl_standings.R",
   "run_nba.R",
+  "run_nba_standings.R",
   "run_mlb.R",
   "run_f_data_sm.R"
 )
