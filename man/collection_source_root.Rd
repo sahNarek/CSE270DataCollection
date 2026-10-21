@@ -10,6 +10,7 @@ collection_source_root()
 Path or NULL
 }
 \description{
-Git working copy of Cse270DataCollection (not the installed library)
+Walks parents of the working directory and of `here::here()`, and also
+checks a sibling `CSE270DataCollection` folder (lecture repo layout).
 }
 \keyword{internal}
