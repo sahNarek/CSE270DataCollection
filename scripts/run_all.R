@@ -14,7 +14,10 @@ scrapers <- c(
   "run_nba.R",
   "run_nba_standings.R",
   "run_mlb.R",
-  "run_f_data_sm.R"
+  "run_f_data_sm.R",
+  "run_goat_football.R",
+  "run_goat_heights.R",
+  "run_goat_nba.R"
 )
 
 log_step("PIPELINE", "start all scrapers")

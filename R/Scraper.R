@@ -19,6 +19,8 @@ Scraper <- R6::R6Class(
     schema = NULL,
     #' @field na_ok_cols Columns allowed to contain NA
     na_ok_cols = NULL,
+    #' @field min_season First season to collect when no baseline exists
+    min_season = NULL,
 
     #' @description Create scraper
     #' @param name Dataset name
@@ -27,18 +29,30 @@ Scraper <- R6::R6Class(
     #' @param season_col Season column
     #' @param schema Required columns
     #' @param na_ok_cols Columns exempt from NA checks
+    #' @param min_season First season when starting from an empty baseline
     initialize = function(name,
                           store = NULL,
                           season_range = NULL,
                           season_col = "Season",
                           schema = NULL,
-                          na_ok_cols = character()) {
+                          na_ok_cols = character(),
+                          min_season = NULL) {
       self$name <- name
       self$store <- store %||% DatasetStore$new()
       self$season_range <- season_range %||% SeasonRange$new()
       self$season_col <- season_col
       self$schema <- schema
       self$na_ok_cols <- na_ok_cols
+      self$min_season <- if (is.null(min_season)) NULL else as.integer(min_season)
+    },
+
+    #' @description Empty typed frame used when no package/local baseline exists
+    empty_frame = function() {
+      stop(
+        "No baseline for '", self$name,
+        "' and empty_frame() is not implemented on this scraper",
+        call. = FALSE
+      )
     },
 
     #' @description Fetch new rows for seasons (override in subclass)
@@ -63,7 +77,15 @@ Scraper <- R6::R6Class(
       logger::log_info(
         "{self$name}: prefer_local={prefer_local}, save={save}"
       )
-      existing <- self$store$load(self$name, prefer_local = prefer_local)
+      existing <- tryCatch(
+        self$store$load(self$name, prefer_local = prefer_local),
+        error = function(e) {
+          logger::log_warn(
+            "{self$name}: no baseline ({conditionMessage(e)}); starting empty"
+          )
+          self$empty_frame()
+        }
+      )
       logger::log_info(
         "{self$name}: baseline rows={nrow(existing)}, cols={ncol(existing)}"
       )
@@ -71,9 +93,25 @@ Scraper <- R6::R6Class(
         self$schema <- names(existing)
       }
 
-      last_collected <- max(as.numeric(existing[[self$season_col]]), na.rm = TRUE)
+      season_vals_existing <- as.numeric(existing[[self$season_col]])
+      last_collected <- if (nrow(existing) == 0) {
+        NA_real_
+      } else {
+        max(season_vals_existing, na.rm = TRUE)
+      }
       finished <- self$season_range$finished_season()
-      seasons <- seasons %||% self$season_range$missing_seasons(last_collected)
+      if (is.null(seasons)) {
+        if (nrow(existing) == 0 || !is.finite(last_collected)) {
+          lo <- self$min_season %||% finished
+          if (as.integer(lo) > as.integer(finished)) {
+            seasons <- integer(0)
+          } else {
+            seasons <- seq.int(as.integer(lo), as.integer(finished))
+          }
+        } else {
+          seasons <- self$season_range$missing_seasons(last_collected)
+        }
+      }
 
       seasons <- as.integer(seasons)
       seasons <- seasons[!is.na(seasons) & seasons <= finished]

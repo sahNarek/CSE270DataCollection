@@ -11,6 +11,9 @@ default:
     nba_east: nba
     nba_west: nba
     mlb_standings: mlb
+    tm_player_seasons: goat
+    tm_player_heights: goat
+    nba_player_seasons: nba
 
   epl:
     object_name: epl
@@ -81,6 +84,50 @@ default:
     season_col: Season
     conference: W
     schema: [Rank, Team, W, L, Pct, GB, Season, PS, PA]
+
+  goat_football:
+    object_name: tm_player_seasons
+    season_col: Season
+    min_season: 2012
+    duckdb_path: ../transfermarkt-datasets/data/transfermarkt-datasets.duckdb
+    competitions: [GB1, ES1, IT1, FR1, L1, CL, EL]
+    schema:
+      - player_id
+      - PlayerName
+      - Season
+      - Appearances
+      - MinutesPlayed
+      - Goals
+      - Assists
+      - GamesWon
+      - PPG
+
+  goat_heights:
+    object_name: tm_player_heights
+    schema: [player, height]
+
+  nba_player_seasons:
+    object_name: nba_player_seasons
+    season_col: Year
+    min_season: 1991
+    schema:
+      - Player
+      - Year
+      - Tm
+      - G
+      - MP
+      - PTS
+      - AST
+      - STL
+      - BLK
+      - FGA
+      - FG
+      - FTA
+      - FT
+      - TOV
+      - MFG
+      - MFT
+      - EFF
 
   f_data_sm:
     object_name: f_data_sm
